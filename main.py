@@ -1,16 +1,22 @@
-# This is a sample Python script.
+import random
 
-# Press Shift+F10 to execute it or replace it with your code.
-# Press Double Shift to search everywhere for classes, files, tool windows, actions, and settings.
+score = 0
 
+def card_name(card):
+    if card == 11:
+        return "Jack"
+    elif card == 12:
+        return "Queen"
+    elif card == 13:
+        return "King"
+    elif card == 14:
+        return "Ace"
+    else:
+        return int(card)
 
-def print_hi(name):
-    # Use a breakpoint in the code line below to debug your script.
-    print(f'Hi, {name}')  # Press Ctrl+F8 to toggle the breakpoint.
+start = input("Type start: ")
 
+if start == "start":
+    print("Game started")
 
-# Press the green button in the gutter to run the script.
-if __name__ == '__main__':
-    print_hi('PyCharm')
-
-# See PyCharm help at https://www.jetbrains.com/help/pycharm/
+cards = random.randint(2, 14)
