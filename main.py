@@ -20,9 +20,9 @@ start = input("Press any key to start: ")
 life = 3
 card = random.randint(2, 14)
 
-print(f"Current Card: {card_name(card)}")
+print(f"\n\033[31mCurrent Card: {card_name(card)}\033[0m")
 
-print("Type H or L for Higher or Lower or (stop) to finish: ")
+print("\n\033[34mType H or L for Higher or Lower or (stop) to finish\033[0m: ")
 
 while True:
     guess = input()
@@ -37,7 +37,7 @@ while True:
 
     next_card = random.randint(2, 14)
 
-    print(f"{card_name(next_card)}")
+    print(f"\n\33[31m{card_name(next_card)}\033[0m")
 
 
     if guess == "h":
@@ -48,13 +48,13 @@ while True:
         elif life > 0:
             life -= 1
             card = next_card
-            print(f"{life} life's")
+            print(f"{life} ♥ left")
             continue
         elif next_card == card:
             score += 1
             continue
         else:
-            print("Loser")
+            print("\nLoser")
             print(f"Score: {score}")
             break
 
@@ -66,7 +66,7 @@ while True:
         elif life > 0:
             life -= 1
             card = next_card
-            print(f"{life} life's")
+            print(f"{life} ♥ left")
             continue
         elif next_card == card:
             score += 1
