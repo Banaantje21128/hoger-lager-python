@@ -31,7 +31,7 @@ while True:
         print(f"Score: {score}")
         break
 
-    if guess not in ["h", "l"]:
+    if guess not in ["h", "l", "R", "N"]:
         print("Invalid input")
         continue
 
@@ -41,7 +41,11 @@ while True:
 
 
     if guess == "h":
-        if next_card >= card:
+        if score == 52:
+            print("\nNo card left")
+            print(f"Final Score: {score}")
+            break
+        elif next_card >= card:
             card = next_card
             score += 1
             continue
@@ -59,7 +63,11 @@ while True:
             break
 
     if guess == "l":
-        if next_card <= card:
+        if score == 52:
+            print("\nNo card left")
+            print(f"Final Score: {score}")
+            break
+        elif next_card <= card:
             card = next_card
             score += 1
             continue
@@ -75,3 +83,17 @@ while True:
             print("\nGame over")
             print(f"Score: {score}")
             break
+
+    restart = input("Press R to restart: ")
+
+    if guess == "R":
+        score = 0
+        life = 3
+        card = random.randint(2, 14)
+
+        print(f"\n\033[31mCurrent Card: {card_name(card)}\033[0m")
+        print("\n\033[34mType H or L for Higher or Lower or (stop) to finish\033[0m: ")
+
+    elif restart == "N":
+        print("\nGame ended")
+    break
