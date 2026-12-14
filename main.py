@@ -54,7 +54,7 @@ while True:
             score += 1
             continue
         else:
-            print("\nLoser")
+            print("\nGame over")
             print(f"Score: {score}")
             break
 
@@ -72,6 +72,6 @@ while True:
             score += 1
             continue
         else:
-            print("Loser")
+            print("\nGame over")
             print(f"Score: {score}")
             break
