@@ -1,6 +1,14 @@
 import random
 
-score = 0
+RED = '\033[31m'
+GREEN = '\033[32m'
+YELLOW = '\033[33m'
+BLUE = '\033[34m'
+MAGENTA = '\033[35m'
+CYAN = '\033[36m'
+RESET = '\033[0m'
+
+card = random.randint(2, 14)
 
 def card_name(cards):
     if cards == 11:
@@ -16,84 +24,80 @@ def card_name(cards):
 
 start = input("Press any key to start: ")
 
+print(f"\n{CYAN}Current Card: {card_name(card)}{RESET}")
 
-life = 3
-card = random.randint(2, 14)
-
-print(f"\n\033[31mCurrent Card: {card_name(card)}\033[0m")
-
-print("\n\033[34mType H or L for Higher or Lower or (stop) to finish\033[0m: ")
-
-while True:
-    guess = input()
-
-    if guess == "stop":
-        print(f"Score: {score}")
-        break
-
-    if guess not in ["h", "l", "R", "N"]:
-        print("Invalid input")
-        continue
-
-    next_card = random.randint(2, 14)
-
-    print(f"\n\33[31m{card_name(next_card)}\033[0m")
+print(f"\n{BLUE}Type H or L for Higher or Lower to start or Quit{RESET}: ")
 
 
-    if guess == "h":
-        if score == 52:
-            print("\nNo card left")
-            print(f"Final Score: {score}")
-            break
-        elif next_card >= card:
-            card = next_card
-            score += 1
+# noinspection shadowing-names
+def game():
+    score = 0
+    life = 3
+    card = random.randint(2, 14)
+
+    while True:
+
+        guess = input()
+        guess = guess.lower()
+
+        if guess == "quit":
+            print(f"{YELLOW}Score: {score}{RESET}")
+            exit()
+
+        if guess not in ["h", "l", "r"]:
+            print(f"{RED}Invalid input{RESET}")
             continue
-        elif life > 0:
-            life -= 1
-            card = next_card
-            print(f"{life} ♥ left")
-            continue
-        elif next_card == card:
-            score += 1
-            continue
-        else:
-            print("\nGame over")
-            print(f"Score: {score}")
-            break
 
-    if guess == "l":
-        if score == 52:
-            print("\nNo card left")
-            print(f"Final Score: {score}")
-            break
-        elif next_card <= card:
-            card = next_card
-            score += 1
-            continue
-        elif life > 0:
-            life -= 1
-            card = next_card
-            print(f"{life} ♥ left")
-            continue
-        elif next_card == card:
-            score += 1
-            continue
-        else:
-            print("\nGame over")
-            print(f"Score: {score}")
-            break
+        next_card = random.randint(2, 14)
 
-    restart = input("Press R to restart: ")
+        print(f"\n{MAGENTA}{card_name(next_card)}{RESET}")
 
-    if guess == "R":
-        score = 0
-        life = 3
-        card = random.randint(2, 14)
+        if guess == "h":
+            if score == 52:
+                print("\nNo card left")
+                print(f"{YELLOW}Final Score: {score}{RESET}")
+                break
+            elif next_card >= card:
+                card = next_card
+                score += 1
+                continue
+            elif life > 0:
+                life -= 1
+                card = next_card
+                print(f"{GREEN}{life} ♥ left{RESET}")
+                continue
+            elif next_card == card:
+                score += 1
+                continue
+            else:
+                print(f"\n{RED}Game over{RESET}")
+                print(f"{YELLOW}Score: {score}{RESET}")
+                print(f"Game restarted")
+                print(f"\n{BLUE}Type (Quit) to exit or press any key to play again.{RESET}")
+                game()
 
-        print(f"\n\033[31mCurrent Card: {card_name(card)}\033[0m")
-        print("\n\033[34mType H or L for Higher or Lower or (stop) to finish\033[0m: ")
+        if guess == "l":
+            if score == 52:
+                print("\nNo card left")
+                print(f"{YELLOW}Final Score: {score}{RESET}")
+                break
+            elif next_card <= card:
+                card = next_card
+                score += 1
+                continue
+            elif life > 0:
+                life -= 1
+                card = next_card
+                print(f"{GREEN}{life} ♥ left{RESET}")
+                continue
+            elif next_card == card:
+                score += 1
+                continue
+            else:
+                print(f"\n{RED}Game over{RESET}")
+                print(f"{YELLOW}Score: {score}{RESET}")
+                print(f"Game restarted")
+                print(f"\n{BLUE}Type (Quit) to exit or press R to play again.{RESET}")
+                game()
+game()
 
-    elif restart == "N":
-        print("\nGame ended")
-    break
